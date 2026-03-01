@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Seoul Bike Predictor</title>
+</head>
+<body>
+  <h2>Bike Demand Prediction</h2>
+
+  <input id="hour" placeholder="Hour" />
+  <input id="temp" placeholder="Temperature" />
+  <input id="humidity" placeholder="Humidity" />
+  <input id="wind" placeholder="Wind Speed" />
+  <input id="visibility" placeholder="Visibility" />
+  <input id="dew" placeholder="Dew Point Temp" />
+  <input id="solar" placeholder="Solar Radiation" />
+  <input id="rain" placeholder="Rainfall" />
+  <input id="season" placeholder="Season" />
+  <input id="holiday" placeholder="Holiday" />
+  <input id="fd" placeholder="Functioning Day" />
+
+
+  <button onclick="predict()">Predict</button>
+
+  <p id="result"></p>
+
+  <script>
+    function predict() {
+      fetch("http://localhost:8000/predict", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+  Hour: Number(document.getElementById("hour").value),
+  Temperature: Number(document.getElementById("temp").value),
+  Humidity: Number(document.getElementById("humidity").value),
+  Wind_speed: Number(document.getElementById("wind").value),
+  Visibility: Number(document.getElementById("visibility").value),
+  Dew_point_temperature: Number(document.getElementById("dew").value),
+  Solar_Radiation: Number(document.getElementById("solar").value),
+  Rainfall: Number(document.getElementById("rain").value),
+  Seasons: document.getElementById("season").value,
+  Holiday: document.getElementById("holiday").value,
+  Functioning_Day: document.getElementById("fd").value
+})
+
+      })
+      .then(res => res.json())
+      .then(data => {
+  document.getElementById("result").innerText =
+    "Prediction: " + data.predicted_rented_bike_count;
+})
+
+      .catch(err => {
+        document.getElementById("result").innerText = "Error!";
+        console.error(err);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+myvenv/
+.venv/
+venv/
+
+__pycache__/
+*.pyc
+
+mlruns/
+dataset.ipynb
